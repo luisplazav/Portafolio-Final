@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luis Felipe Plaza Vergara — Portafolio</title>
+<meta name="description" content="Portafolio de Luis Felipe Plaza Vergara: diseño gráfico, ilustración, editorial, tipografía y mobiliario.">
+<meta property="og:title" content="Luis Felipe Plaza Vergara — Portafolio">
+<meta property="og:image" content="img/ficv-afiche.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --muted:#7a7a7a;
+    --line:#e6e6e6;
+    --accent:#e05a5f;          /* rojo coral del portafolio */
+    --pad:clamp(18px,4vw,56px);
+    --gap:clamp(16px,2.4vw,36px);
+    --font:"Jost","Avenir Next","Avenir","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:400;
+       line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  /* ---------- Cabecera ---------- */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);
+         backdrop-filter:blur(6px);border-bottom:1px solid transparent;transition:border-color .2s}
+  header.scrolled{border-bottom-color:var(--line)}
+  .bar{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+       padding:22px var(--pad) 18px}
+  .brand .name{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+  .brand .tag{font-weight:300;font-size:13px;color:var(--muted);margin-top:2px}
+  nav{display:flex;gap:clamp(14px,2.4vw,32px);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  nav a{padding-bottom:2px;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+  nav a:hover{color:var(--accent)}
+  nav a.active{border-bottom-color:var(--ink)}
+
+  main{padding:0 var(--pad) 80px;min-height:70vh}
+  .view{display:none}
+  .view.on{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .page-title{font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+              color:var(--muted);margin:28px 0 22px}
+
+  /* ---------- Grilla de proyectos ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(var(--gap)*1.6) var(--gap)}
+  .tile{display:block}
+  .tile.wide{grid-column:1 / -1}
+  .tile .frame{position:relative;overflow:hidden;background:#f2f2f2;aspect-ratio:4/3}
+  .tile img[style*="contain"]{background:#fff}
+  .tile.wide .frame{aspect-ratio:21/9}
+  .tile img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s}
+  .tile .cta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+             background:rgba(17,17,17,.42);color:#fff;font-weight:500;font-size:14px;
+             letter-spacing:.24em;text-transform:uppercase;opacity:0;transition:opacity .35s}
+  .tile:hover .cta,.tile:focus-visible .cta{opacity:1}
+  .tile:hover img{transform:scale(1.035)}
+  .tile .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px}
+  .tile h2{font-weight:500;font-size:clamp(16px,1.5vw,20px);letter-spacing:.02em}
+  .tile .yr{font-weight:300;font-size:14px;color:var(--muted);white-space:nowrap}
+  .tile .cat{font-weight:300;font-size:13px;color:var(--muted);margin-top:1px}
+
+  /* ---------- Detalle de proyecto ---------- */
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.14em;
+        text-transform:uppercase;margin:28px 0 36px;color:var(--muted);transition:color .2s}
+  .back:hover{color:var(--ink)}
+  .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--gap);
+        align-items:start;margin-bottom:clamp(36px,5vw,64px)}
+  .head h1{font-weight:500;font-size:clamp(34px,5.2vw,76px);line-height:1.02;letter-spacing:-.01em}
+  .head .year{font-weight:300;font-style:italic;color:var(--muted)}
+  .head .desc p{font-weight:300;font-size:clamp(16px,1.25vw,18px);margin-bottom:1em;max-width:58ch}
+  .head .desc p strong{font-weight:500}
+  .facts{list-style:none;margin-top:24px;border-top:1px solid var(--line)}
+  .facts li{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:10px 0;
+            border-bottom:1px solid var(--line);font-size:14px}
+  .facts span:first-child{color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-size:12px;padding-top:2px}
+
+  .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gap);align-items:end}
+  .gallery figure{grid-column:span 6;display:flex;flex-direction:column;align-items:center}
+  .gallery figure.half{grid-column:span 3}
+  .gallery figure.third{grid-column:span 2}
+  .gallery img{width:auto;max-height:88vh;cursor:zoom-in;background:#f2f2f2}
+  .gallery figure.fill img{width:100%}
+  .gallery figcaption{align-self:flex-start;font-size:13px;font-weight:300;color:var(--muted);margin-top:8px}
+
+  .pager{display:flex;justify-content:space-between;gap:24px;margin-top:clamp(56px,8vw,110px);
+         padding-top:24px;border-top:1px solid var(--line)}
+  .pager a{max-width:45%}
+  .pager small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .pager strong{font-weight:500;font-size:clamp(17px,1.8vw,24px);transition:color .2s}
+  .pager a:hover strong{color:var(--accent)}
+  .pager .next{text-align:right;margin-left:auto}
+
+  /* ---------- Sobre mí ---------- */
+  .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--gap)*1.5);
+         margin-top:28px;align-items:start}
+  .about img{width:100%;filter:grayscale(1)}
+  .about h1{font-weight:500;font-size:clamp(30px,4vw,56px);line-height:1.05;margin-bottom:24px}
+  .about p{font-weight:300;font-size:17px;margin-bottom:1em;max-width:60ch}
+  .about h3{font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+            color:var(--muted);margin:34px 0 12px}
+  .about ul{list-style:none}
+  .about li{padding:9px 0;border-bottom:1px solid var(--line);font-weight:300;font-size:15px}
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+
+  /* ---------- Descargas ---------- */
+  .dl{padding:44px var(--pad) 52px;border-top:1px solid var(--line);scroll-margin-top:96px}
+  .dl .page-title{margin:0 0 18px}
+  .dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);max-width:980px}
+  .dl-item{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;
+           border:1px solid var(--line);transition:border-color .2s,background .2s}
+  .dl-item:hover{border-color:var(--ink);background:#fafafa}
+  .dl-item strong{display:block;font-weight:500;font-size:17px}
+  .dl-item small{display:block;font-weight:300;font-size:13px;color:var(--muted);margin-top:2px}
+  .dl-btn{flex:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:10px 16px;
+          background:var(--ink);color:#fff;transition:background .2s}
+  .dl-item:hover .dl-btn{background:var(--accent)}
+
+  /* ---------- Pie ---------- */
+  footer{padding:36px var(--pad);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;
+         justify-content:space-between;gap:12px 32px;font-size:14px;font-weight:300}
+  footer a:hover{color:var(--accent)}
+  footer .c{display:flex;flex-wrap:wrap;gap:8px 28px}
+
+  /* ---------- Visor (lightbox) ---------- */
+  .lb{position:fixed;inset:0;z-index:50;background:#0b0b0b;display:none;
+      align-items:center;justify-content:center}
+  .lb.on{display:flex}
+  .lb img{max-width:92vw;max-height:88vh;object-fit:contain}
+  .lb button{position:absolute;color:#fff;font-size:15px;letter-spacing:.16em;text-transform:uppercase;padding:18px;opacity:.75}
+  .lb button:hover{opacity:1}
+  .lb .x{top:8px;right:12px}
+  .lb .pv{left:8px;top:50%;transform:translateY(-50%);font-size:28px}
+  .lb .nx{right:8px;top:50%;transform:translateY(-50%);font-size:28px}
+  .lb .cnt{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#aaa;font-size:13px;letter-spacing:.1em}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr}
+    .tile.wide .frame{aspect-ratio:4/3}
+    .head,.about{grid-template-columns:1fr}
+    .gallery figure.half,.gallery figure.third{grid-column:span 6}
+    .bar{flex-direction:column;align-items:flex-start;gap:12px}
+    .skills{grid-template-columns:1fr}
+    .dl-grid{grid-template-columns:1fr}
+    nav{flex-wrap:wrap;gap:8px 16px;font-size:12px;letter-spacing:.1em}
+    nav a{white-space:nowrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="bar">
+    <a class="brand" href="#/">
+      <div class="name">Luis Felipe Plaza Vergara</div>
+      <div class="tag">Diseño · Visualidad y Medios · Ilustración</div>
+    </a>
+    <nav>
+      <a href="#/" data-nav="home">Proyectos</a>
+      <a href="#/sobre-mi" data-nav="about">Sobre mí</a>
+      <a href="#descargas">Descargas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Portada: grilla de proyectos -->
+  <section class="view" id="v-home">
+    <h1 class="page-title">Proyectos</h1>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- Detalle de proyecto (se rellena con JavaScript) -->
+  <section class="view" id="v-project"></section>
+
+  <!-- Sobre mí -->
+  <section class="view" id="v-about">
+    <div class="about">
+      <img src="img/perfil.jpg" alt="Retrato de Luis Felipe Plaza Vergara">
+      <div>
+        <h1>Sobre mí</h1>
+        <p>Nacido en Santiago, egresado del colegio Polivalente Don Orione en la comuna de Cerrillos. Actualmente estudio <strong>Diseño con mención Visualidad y Medios</strong> en la Universidad de Chile.</p>
+        <p>Antes cursé dos años de Ilustración en el Instituto Profesional Arcos (2021–2022). En paralelo, trabajo como tatuador independiente desde 2020.</p>
+
+        <h3>Trayectoria UChile</h3>
+        <ul>
+          <li>Monitoría Proyecto III (2025)</li>
+          <li>Monitoría Procesos y Prototipos II (2025)</li>
+          <li>Becado laboral como ayudante del Laboratorio de Maquetas y Prototipos, Facultad de Arquitectura y Urbanismo, Universidad de Chile (2025)</li>
+        </ul>
+
+        <div class="skills">
+          <div>
+            <h3>Desarrollo gráfico</h3>
+            <ul>
+              <li>Procreate (avanzado)</li>
+              <li>Photoshop, Illustrator, InDesign (intermedio)</li>
+              <li>Affinity, Blender (intermedio)</li>
+              <li>Canva, Figma, Excel, herramientas IA</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Desarrollo industrial</h3>
+            <ul>
+              <li>Trabajo en laboratorio de herramientas</li>
+              <li>Madera: ensambles</li>
+              <li>Metales: doblado y plegado</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Descargas: para actualizar, reemplaza los PDF de la carpeta descargas/ manteniendo los nombres -->
+<section class="dl" id="descargas">
+  <h2 class="page-title">Descargas</h2>
+  <div class="dl-grid">
+    <a class="dl-item" href="descargas/Portafolio_Luis_Felipe_Plaza_Vergara.pdf" download>
+      <span><strong>Portafolio</strong><small>PDF · 24 páginas · 2,8 MB</small></span>
+      <span class="dl-btn">Descargar ↓</span>
+    </a>
+    <a class="dl-item" href="descargas/CV_Luis_Felipe_Plaza_Vergara.pdf" download>
+      <span><strong>Currículum</strong><small>PDF · 1 página · 250 KB</small></span>
+      <span class="dl-btn">Descargar ↓</span>
+    </a>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div>Luis Felipe Plaza Vergara</div>
+  <div class="c">
+    <a href="mailto:lfplazavergara@gmail.com">lfplazavergara@gmail.com</a>
+    <a href="tel:+56949639586">+56 9 4963 9586</a>
+  </div>
+</footer>
+
+<!-- Visor de imágenes -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
+  <button class="x" id="lbX" aria-label="Cerrar">Cerrar ✕</button>
+  <button class="pv" id="lbP" aria-label="Anterior">←</button>
+  <img id="lbImg" alt="">
+  <button class="nx" id="lbN" aria-label="Siguiente">→</button>
+  <div class="cnt" id="lbC"></div>
+</div>
+
+<script>
+/* =====================================================================
+   PROYECTOS — para editar el sitio basta con modificar esta lista.
+   - slug:   identificador para la URL (#/proyecto/slug), sin espacios
+   - cover:  imagen de la grilla principal
+   - wide:   true = la tarjeta ocupa todo el ancho en la grilla
+             (ojo: mantén un número par de tarjetas normales para no dejar huecos)
+   - coverFit: "contain" = muestra la portada completa sin recortar
+   - coverPos: encuadre del recorte, ej. "center top" o "center 85%"
+   - images: galería del detalle. size: "full" | "half" | "third"
+             fill: true = estira la imagen al ancho de su columna
+   ===================================================================== */
+const PROJECTS = [
+  {
+    slug: "ficv",
+    title: "FICV — “A teñir Valdivia de cine”",
+    short: "FICV",
+    year: "2022",
+    category: "Afiche · Ilustración",
+    cover: "img/ficv-afiche.jpg",
+    coverPos: "center 85%",
+    desc: [
+      "Encargo de crear un afiche promocional para el <strong>29° Festival Internacional de Cine de Valdivia</strong>, acompañado luego de dos entregables en diferentes formatos.",
+      "Idea clave de la propuesta: <em>“A teñir Valdivia de cine”</em>."
+    ],
+    facts: [["Encargo","Afiche + 2 formatos derivados"],["Pieza","Ilustración digital"]],
+    images: [
+      { src: "img/ficv-afiche.jpg", caption: "Afiche principal", size: "full" },
+      { src: "img/ficv-1.jpg", caption: "Afiche principal", size: "third", fill: true },
+      { src: "img/ficv-2.jpg", caption: "Formato 2", size: "third", fill: true },
+      { src: "img/ficv-3.jpg", caption: "Formato 3", size: "third", fill: true }
+    ]
+  },
+  {
+    slug: "amazonas",
+    title: "Deforestación de la zona del Amazonas",
+    short: "Deforestación del Amazonas",
+    year: "2022",
+    category: "Editorial · Ilustración",
+    cover: "img/amazonas-portada.jpg",
+    desc: [
+      "Trabajo editorial que consiste en armar una propuesta de <strong>cuatro piezas gráficas sistematizadas entre sí</strong> sobre el tema escogido: la deforestación del Amazonas."
+    ],
+    facts: [["Encargo","Sistema de 4 piezas gráficas"]],
+    images: [
+      { src: "img/amazonas-portada.jpg", size: "full" },
+      { src: "img/amazonas-1.jpg", size: "third" },
+      { src: "img/amazonas-3.jpg", size: "third" },
+      { src: "img/amazonas-2.jpg", size: "third" }
+    ]
+  },
+  {
+    slug: "patito-feo",
+    title: "Microcuento: El patito feo",
+    short: "El patito feo",
+    year: "2025",
+    category: "Editorial · Objeto",
+    cover: "img/patito-portada.jpg",
+    wide: true,
+    desc: [
+      "Adaptación y reinterpretación del cuento clásico infantil en formato <strong>leporello</strong> (acordeón), junto con el diseño de un sistema de cierre o contenedor que respondiera a la propuesta elegida."
+    ],
+    facts: [["Formato","Leporello (acordeón)"],["Incluye","Contenedor / sistema de cierre"]],
+    images: [
+      { src: "img/patito-portada.jpg", size: "full" },
+      { src: "img/patito-1.jpg", size: "half" },
+      { src: "img/patito-4.jpg", size: "half", fill: true },
+      { src: "img/patito-3.jpg", size: "half", fill: true },
+      { src: "img/patito-2.jpg", size: "half", fill: true }
+    ]
+  },
+  {
+    slug: "agenda-font",
+    title: "Catálogo tipográfico: Agenda",
+    short: "Catálogo tipográfico: Agenda",
+    year: "2025",
+    category: "Tipografía · Editorial",
+    cover: "img/agenda-portada.jpg",
+    desc: [
+      "Catálogo tipográfico de <strong>Agenda</strong>, sans serif humanista de Greg Thompson inspirada en las letras de London Transport de Edward Johnston.",
+      "El catálogo contrasta Agenda con Johnston y recorre sus pesos, sus cifras y detalles de diseño como el corte diagonal de la <em>e</em> minúscula."
+    ],
+    facts: [["Pieza","Catálogo / espécimen tipográfico"]],
+    images: [
+      { src: "img/agenda-portada.jpg", size: "full" },
+      { src: "img/agenda-1.jpg", size: "half", fill: true },
+      { src: "img/agenda-2.jpg", size: "half" },
+      { src: "img/agenda-3.jpg", size: "half", fill: true },
+      { src: "img/agenda-4.jpg", size: "half" }
+    ]
+  },
+  {
+    slug: "ciclillo",
+    title: "Ciclillo",
+    short: "Ciclillo",
+    year: "2024",
+    category: "Mobiliario · Diseño industrial",
+    cover: "img/ciclillo-portada.jpg",
+    desc: [
+      "Mobiliario pensado para personas que se relacionan con el ciclismo, ya sea como medio de transporte, sustento económico o pasatiempo.",
+      "Está hecho casi por completo con <strong>materias primas en desuso</strong>: despuntes de madera catalogados como merma y <strong>caucho de butilo</strong>, el material de las cámaras de bicicleta. Además rescata procesos de manufactura propios del oficio de la mecánica de bicicletas.",
+      "Una parte importante del trabajo fue el rescate patrimonial de sectores dedicados a los oficios, como la calle San Diego y el sector de Franklin con sus históricas madereras."
+    ],
+    facts: [["Concepto","Conectividad, popular, circular"],["Materiales","Madera recuperada, caucho de butilo"]],
+    images: [
+      { src: "img/ciclillo-1.jpg", size: "half" },
+      { src: "img/ciclillo-portada.jpg", size: "half" },
+      { src: "img/ciclillo-2.jpg", caption: "Conectividad, popular, circular.", size: "full" },
+      { src: "img/ciclillo-3.jpg", size: "half", fill: true },
+      { src: "img/ciclillo-4.jpg", size: "half", fill: true }
+    ]
+  },
+  {
+    slug: "feria-ffast",
+    title: "Exposición de mobiliario: Feria Ffast",
+    short: "Feria Ffast",
+    year: "2024",
+    category: "Mobiliario · Objeto",
+    cover: "img/ffast-lampara.jpg",
+    desc: [
+      "<strong>Lámpara</strong> hecha con tubo de acero doblado, plancha de zinc plegada y adaptador de madera.",
+      "<strong>Taburete</strong> hecho en madera de raulí, coigüe y álamo, con trabajo de ensambles.",
+      "Trabajo en dupla con Catalina Dolorier."
+    ],
+    facts: [["Materiales","Acero, zinc, raulí, coigüe, álamo"],["Colaboración","Catalina Dolorier"]],
+    images: [
+      { src: "img/ffast-lampara.jpg", caption: "Lámpara", size: "half", fill: true },
+      { src: "img/ffast-taburete.jpg", caption: "Taburete", size: "half", fill: true }
+    ]
+  },
+  {
+    slug: "infografias",
+    title: "Trabajos infográficos",
+    short: "Trabajos infográficos",
+    year: "2024–2025",
+    category: "Infografía",
+    cover: "img/infografia-portada.jpg",
+    coverFit: "contain",
+    desc: [
+      "Selección de tres infografías: <strong>La hoja de coca</strong> (2024), <strong>Augusto Góngora</strong> (2024) y <strong>Triatlón</strong> (2025)."
+    ],
+    facts: [["Piezas","3 infografías"]],
+    images: [
+      { src: "img/infografia-1.jpg", caption: "La hoja de coca — 2024", size: "third", fill: true },
+      { src: "img/infografia-2.jpg", caption: "Augusto Góngora — 2024", size: "third", fill: true },
+      { src: "img/infografia-3.jpg", caption: "Triatlón — 2025", size: "third", fill: true }
+    ]
+  },
+  {
+    slug: "pintura-digital",
+    title: "Pintura digital",
+    short: "Pintura digital",
+    year: "2022",
+    category: "Ilustración · Pintura digital",
+    cover: "img/pintura-2.jpg",
+    desc: [
+      "Ejercicios de pintura digital a partir de fotografías de referencia: un bodegón en luz azul y un bodegón en tonos neutros con acentos de color, mostrado junto a su proceso desde el boceto hasta la pintura final."
+    ],
+    facts: [["Piezas","2 pinturas + proceso"]],
+    images: [
+      { src: "img/pintura-1.jpg", caption: "Pintura final", size: "full" },
+      { src: "img/pintura-1-ref.jpg", caption: "Referencia", size: "half" },
+      { src: "img/pintura-2.jpg", caption: "Pintura final", size: "full" },
+      { src: "img/pintura-2-proceso-2.jpg", caption: "Proceso — boceto", size: "third", fill: true },
+      { src: "img/pintura-2-proceso-1.jpg", caption: "Proceso — línea", size: "third", fill: true },
+      { src: "img/pintura-2-proceso-3.jpg", caption: "Proceso — valores", size: "third", fill: true },
+      { src: "img/pintura-2-ref.jpg", caption: "Referencia", size: "third" }
+    ]
+  },
+  {
+    slug: "identidades",
+    title: "Identidades de marca",
+    short: "Identidades de marca",
+    year: "",
+    category: "Identidad visual · Logotipos",
+    cover: "img/marcas.jpg",
+    coverFit: "contain",
+    desc: [
+      "Identidades de marca desarrolladas para <strong>Momellini in città</strong>, <strong>Tercer Plano Estudio 3D</strong>, <strong>Estructuras Modulares Olmos</strong>, <strong>PrisMa</strong> y <strong>Tyres Pro Chile</strong>.",
+      "Se incluyen también propuestas no materializadas: <strong>Left Behind</strong>, <strong>NT</strong> y <strong>Café Zapallar</strong>."
+    ],
+    facts: [["Marcas","8 identidades"]],
+    images: [
+      { src: "img/marcas.jpg", caption: "Identidades de marca", size: "full", fill: true },
+      { src: "img/marcas-no-materializadas.jpg", caption: "Identidades de marca no materializadas", size: "full", fill: true }
+    ]
+  }
+];
+
+/* ======================= Lógica (no es necesario editar) ======================= */
+const $ = s => document.querySelector(s);
+const views = { home: $("#v-home"), project: $("#v-project"), about: $("#v-about") };
+
+function renderGrid(){
+  $("#grid").innerHTML = PROJECTS.map(p => `
+    <a class="tile${p.wide ? " wide" : ""}" href="#/proyecto/${p.slug}">
+      <div class="frame">
+        <img src="${p.cover}" alt="${p.short}" loading="lazy"
+             style="${p.coverFit ? `object-fit:${p.coverFit};` : ""}${p.coverPos ? `object-position:${p.coverPos};` : ""}">
+        <div class="cta">Click para explorar</div>
+      </div>
+      <div class="meta"><h2>${p.short}</h2><span class="yr">${p.year}</span></div>
+      <div class="cat">${p.category}</div>
+    </a>`).join("");
+}
+
+let lbList = [], lbIdx = 0;
+function renderProject(slug){
+  const i = PROJECTS.findIndex(p => p.slug === slug);
+  if (i < 0) { location.hash = "#/"; return; }
+  const p = PROJECTS[i];
+  const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
+  const next = PROJECTS[(i + 1) % PROJECTS.length];
+  lbList = p.images.map(im => im.src);
+  views.project.innerHTML = `
+    <a class="back" href="#/">← Proyectos</a>
+    <div class="head">
+      <h1>${p.title}${p.year ? ` <span class="year">${p.year}</span>` : ""}</h1>
+      <div class="desc">
+        ${p.desc.map(t => `<p>${t}</p>`).join("")}
+        <ul class="facts">
+          <li><span>Categoría</span><span>${p.category}</span></li>
+          ${p.year ? `<li><span>Año</span><span>${p.year}</span></li>` : ""}
+          ${(p.facts || []).map(f => `<li><span>${f[0]}</span><span>${f[1]}</span></li>`).join("")}
+        </ul>
+      </div>
+    </div>
+    <div class="gallery">
+      ${p.images.map((im, k) => `
+        <figure class="${im.size || "full"}${im.fill ? " fill" : ""}">
+          <img src="${im.src}" alt="${im.caption || p.short}" loading="lazy" data-k="${k}">
+          ${im.caption ? `<figcaption>${im.caption}</figcaption>` : ""}
+        </figure>`).join("")}
+    </div>
+    <div class="pager">
+      <a href="#/proyecto/${prev.slug}"><small>← Anterior</small><strong>${prev.short}</strong></a>
+      <a class="next" href="#/proyecto/${next.slug}"><small>Siguiente →</small><strong>${next.short}</strong></a>
+    </div>`;
+  views.project.querySelectorAll(".gallery img").forEach(img =>
+    img.addEventListener("click", () => openLb(+img.dataset.k)));
+  document.title = `${p.short} — Luis Felipe Plaza Vergara`;
+}
+
+function route(){
+  const h = location.hash;
+  if (h === "#contacto" || h === "#descargas") { // anclas: mantienen la vista actual
+    if (!document.querySelector(".view.on")) views.home.classList.add("on");
+    return;
+  }
+  Object.values(views).forEach(v => v.classList.remove("on"));
+  let nav = "home";
+  if (h.startsWith("#/proyecto/")) { renderProject(decodeURIComponent(h.slice(11))); views.project.classList.add("on"); nav = ""; }
+  else if (h === "#/sobre-mi") { views.about.classList.add("on"); nav = "about"; document.title = "Sobre mí — Luis Felipe Plaza Vergara"; }
+  else { views.home.classList.add("on"); document.title = "Luis Felipe Plaza Vergara — Portafolio"; }
+  document.querySelectorAll("nav a[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === nav));
+  window.scrollTo(0, 0);
+}
+
+/* Visor */
+const lb = $("#lb"), lbImg = $("#lbImg");
+function openLb(k){ lbIdx = k; showLb(); lb.classList.add("on"); document.body.style.overflow = "hidden"; }
+function closeLb(){ lb.classList.remove("on"); document.body.style.overflow = ""; }
+function showLb(){
+  lbImg.src = lbList[lbIdx];
+  $("#lbC").textContent = `${lbIdx + 1} / ${lbList.length}`;
+  const many = lbList.length > 1;
+  $("#lbP").style.display = $("#lbN").style.display = many ? "" : "none";
+}
+function stepLb(d){ lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLb(); }
+$("#lbX").onclick = closeLb; $("#lbP").onclick = () => stepLb(-1); $("#lbN").onclick = () => stepLb(1);
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("on")) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowLeft") stepLb(-1);
+  if (e.key === "ArrowRight") stepLb(1);
+});
+
+window.addEventListener("scroll", () => $("header").classList.toggle("scrolled", scrollY > 8), { passive: true });
+window.addEventListener("hashchange", route);
+renderGrid(); route();
+</script>
+</body>
+</html>
